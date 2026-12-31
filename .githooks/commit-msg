@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+#
+# Refuses a commit that names a tool as its co-author, author or committer, or
+# says that one generated it. Turn it on once in each clone:
+#   git config core.hooksPath .githooks
+
+set -euo pipefail
+
+if grep -Ei 'co-author(ed)?-by|generated (with|by|using)' "$1" >&2; then
+  echo "commit-msg: take out the line above" >&2
+  exit 1
+fi
+for ident in GIT_AUTHOR_IDENT GIT_COMMITTER_IDENT; do
+  if git var "$ident" | grep -Ei '\[bot\]|@(anthropic|openai)\.com>' >&2; then
+    echo "commit-msg: a person has to be the author and the committer" >&2
+    exit 1
+  fi
+done
