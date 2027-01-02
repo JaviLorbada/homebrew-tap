@@ -1,6 +1,6 @@
 cask "pengki" do
-  version "0.15.0"
-  sha256 "d48b2ac94a43f06dc4728822416b8089ff5f4c58e51831a93940dfd3c070fc0f"
+  version "0.15.1"
+  sha256 "b26e911dad4ffb5a432f5ed6d36e9a364de9f2eeb63cfdb6eb551c1c2a99aadb"
 
   url "https://github.com/JaviLorbada/pengki/releases/download/v#{version}/Pengki-#{version}.zip"
   name "Pengki"
